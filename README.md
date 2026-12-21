@@ -7,7 +7,7 @@
 **纯 Python 标准库**实现的学习通协议客户端 + 刷课引擎。不装 `requests` / `bs4` / `pycryptodome`，
 `python run.py study` 直接就能跑。
 
-**注意**
+**!!注意!!**
 
 本项目完全由deepseek编写代码，大概率是大便，可能出现bug.
 
