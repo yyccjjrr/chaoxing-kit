@@ -1,0 +1,17 @@
+# 统一文本换行，避免 Windows 启动脚本在跨平台协作时被改坏
+* text=auto eol=lf
+
+*.py   text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+*.txt  text eol=lf
+
+# Windows 脚本：.bat / .ps1 使用 CRLF；.ps1 需保留 UTF-8 BOM，.vbs 需保留 UTF-16LE BOM
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.vbs binary
+
+# 二进制资源
+*.ico binary
+*.png binary
