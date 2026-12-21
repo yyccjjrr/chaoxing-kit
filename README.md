@@ -38,6 +38,17 @@
 >
 > 项目名称、接口名称与商标归各自权利人所有；文档中引用的开源项目与文章仅用于致谢、对照学习和技术说明。如相关平台、学校或权利人认为内容需要调整，可通过仓库 Issue 联系，作者将视情况修改、归档或移除相关部分。
 
+## 下载
+
+| 方式 | 获取地址 | 适用场景 |
+|---|---|---|
+| **Releases 便携包（推荐）** | [Releases 页面](https://github.com/yyccjjrr/chaoxing-kit/releases/latest) → `chaoxing-kit-v1.0.0-portable.zip` | 解压后双击 `启动.bat` 即可使用，适合只想直接运行的用户 |
+| 源码仓库 | 本页 `Code` → `Download ZIP`，或 `git clone` | 想阅读源码、自行修改或参与开发 |
+
+- 当前版本：**v1.0.0 · 单入口便携版（2026-12-21）**，版本记录见 [CHANGELOG.md](CHANGELOG.md)。
+- 便携包校验文件：`chaoxing-kit-v1.0.0-portable.zip.sha256`，下载后可核对 SHA-256。
+- 便携包不包含 `.git`、真实配置、Cookie、学习记录或日志；首次启动会自动生成 `config.json`。
+
 ## 功能特点
 
 - **零第三方依赖**：AES-128-CBC 登录加密、视频进度 `enc` 签名、HTML DOM 解析、HTTP 会话全部用 Python 标准库实现。
@@ -75,6 +86,7 @@ chaoxing-kit/
 ├── config.example.json        配置模板
 ├── answers.json               本地题库示例
 ├── icon-256.png               README 图标
+├── CHANGELOG.md               版本更新记录
 ├── README.md
 ├── LICENSE                    MIT License
 ├── .gitignore
@@ -90,11 +102,11 @@ chaoxing-kit/
 
 ## 一、快速开始
 
-从 GitHub 下载 ZIP 解压（或 `git clone`）到任意目录即可。Windows 用户无需敲命令，直接看下一节。
+推荐从 [Releases](https://github.com/yyccjjrr/chaoxing-kit/releases/latest) 下载便携包并解压到任意目录；也可以下载源码 ZIP 或 `git clone`。Windows 用户无需敲命令，直接看下一节。
 
 ### A. 一键启动（Windows，推荐）
 
-下载或克隆仓库后，直接双击根目录的 **`启动.bat`** 即可。它是唯一的启动入口，会自动打开中文菜单：
+下载便携包或克隆仓库后，直接双击根目录的 **`启动.bat`** 即可。它是唯一的启动入口，会自动打开中文菜单：
 
 1. 首次启动会自动从 `config.example.json` 生成 `config.json`，项目自身零第三方依赖。
 2. 选 `2) 登录`，按提示输入学习通账号密码；登录成功后 Cookie 保存到本地 `cookies.json`。
