@@ -43,7 +43,7 @@
 - **零第三方依赖**：AES-128-CBC 登录加密、视频进度 `enc` 签名、HTML DOM 解析、HTTP 会话全部用 Python 标准库实现。
 - **任务点覆盖**：视频、文档、阅读、章节测验、签到可分别开关；`--only-video` 一键只刷视频。
 - **断点续跑**：已完成任务点与视频播放进度写入本地状态，中断后自动接续，不会重复提交。
-- **后台常驻**：支持无窗口守护进程、Windows 桌面快捷方式与登录自启计划任务。
+- **后台常驻**：无窗口守护进程由菜单直接启动和停止，无需额外程序或安装脚本。
 - **开箱可测**：33 项离线自检 + 39 项本地 mock 端到端测试，不需要真实账号或联网。
 - **踩坑记录**：协议逆向笔记、风控实测、配置表、题库接入与疑难排查全部收在本文档。
 
@@ -52,13 +52,15 @@
 | 项目 | 要求 |
 |---|---|
 | Python | 3.8+，仅使用标准库，无需 `pip install` |
-| 操作系统 | Windows 10/11（中文菜单、快捷方式、无窗口后台）；Linux / macOS 可用命令行 |
+| 操作系统 | Windows 10/11（双击 `启动.bat` 打开中文菜单）；Linux / macOS 可用命令行 |
 | 网络 | 运行时需能访问学习通相关域名 |
 
 ## 仓库结构
 
 ```text
 chaoxing-kit/
+├── 启动.bat                   Windows 唯一入口：双击打开中文菜单
+├── menu.py                    中文交互式菜单（登录 / 看课 / 只刷视频 / 后台 / 签到等）
 ├── cx/                        核心包（仅标准库）
 │   ├── __init__.py
 │   ├── crypto.py              AES-128-CBC 登录加密 + 视频 enc 签名
@@ -67,20 +69,12 @@ chaoxing-kit/
 │   ├── api.py                 超星接口层（可覆盖域名，方便接 mock）
 │   └── engine.py              刷课引擎：遍历、视频编排、答题、状态续跑
 ├── run.py                     CLI 入口（login / courses / study / daemon / bg-start / bg-stop / sign / test）
-├── menu.py                    中文交互式启动菜单
 ├── selftest.py                33 项离线自检（AES 官方向量 / enc / 解析）
 ├── test_mock.py               39 项本地 mock 端到端测试（含服务端侧 enc 校验）
 ├── probe.py                   联网探针：真实端点连通性与解析验证（不需要账号）
-├── make-icon.py               纯标准库画图标 → chaoxing.ico + icon-256.png
-├── make-launchers.py          重新生成后台启动器，并给 .ps1 补 UTF-8 BOM
-├── 启动.bat                   双击启动中文菜单
-├── bg-start.bat / bg-start.vbs / bg-stop.bat   无窗口后台启动与停止
-├── start-bg.ps1 / stop-bg.ps1                  PowerShell 版后台启停（备用）
-├── install-shortcut.ps1       在桌面创建 3 个带图标的快捷方式
-├── install-task.ps1           注册 / 卸载登录自启计划任务
-├── chaoxing.ico / icon-256.png                 应用图标与预览图
 ├── config.example.json        配置模板
 ├── answers.json               本地题库示例
+├── icon-256.png               README 图标
 ├── README.md
 ├── LICENSE                    MIT License
 ├── .gitignore
@@ -96,36 +90,35 @@ chaoxing-kit/
 
 ## 一、快速开始
 
-将仓库克隆或下载解压后，进入项目目录（以下以 `chaoxing-kit` 为例，按自己的实际目录名替换即可）：
+从 GitHub 下载 ZIP 解压（或 `git clone`）到任意目录即可。Windows 用户无需敲命令，直接看下一节。
 
-```powershell
-cd chaoxing-kit
-```
+### A. 一键启动（Windows，推荐）
 
-### A. 桌面快捷方式（Windows，推荐）
+下载或克隆仓库后，直接双击根目录的 **`启动.bat`** 即可。它是唯一的启动入口，会自动打开中文菜单：
 
-跑一次安装脚本，桌面上就多出三个带图标的快捷方式：
+1. 首次启动会自动从 `config.example.json` 生成 `config.json`，项目自身零第三方依赖。
+2. 选 `2) 登录`，按提示输入学习通账号密码；登录成功后 Cookie 保存到本地 `cookies.json`。
+3. 先选 `3) 查看课程`，再选 `4) 干跑一遍` 查看计划；确认后选 `5) 只刷视频` 或 `6) 按配置刷一轮`。
+4. 需要挂后台时选 `7) 后台常驻`；停止后台选 `10) 停止后台`。前后台操作都在同一个菜单里完成。
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\install-shortcut.ps1
-```
-
-| 桌面图标 | 作用 |
+| 菜单项 | 作用 |
 |---|---|
-| **学习通刷课** | 控制台菜单：登录 / 看课程 / 干跑 / 只刷视频 / 后台 / 签到 |
-| **学习通后台刷课** | 隐藏窗口启动守护进程，每 60 分钟一轮，只刷视频 |
-| **学习通停止后台** | 停掉后台进程（显示结果后再关窗） |
+| `1) 环境自检` | 运行离线自检 + 本地 mock 测试（不需要账号） |
+| `2) 登录` | 账号密码登录，或读取已有 Cookie |
+| `3) 查看课程` | 列出课程、章节与未完成任务点 |
+| `4) 干跑一遍` | 只扫描不提交，先确认要处理的内容 |
+| `5) 只刷视频` | 只完成视频任务点 |
+| `6) 按配置刷一轮` | 按 `config.json` 里的开关运行 |
+| `7) 后台常驻` / `10) 停止后台` | 无窗口后台运行与停止 |
+| `8) 签到` | 只做签到 |
+| `9) 打开配置文件` | 用记事本编辑 `config.json` |
+| `11) 清空本地进度` | 以平台记录为准重新核对 |
+| `0) 退出` | 关闭菜单 |
 
-> 快捷方式的目标是 `.bat` / `.vbs`，**运行时不依赖 PowerShell**。
-> 图标是 `make-icon.py` 纯标准库画出来的（`chaoxing.ico`，7 个尺寸）。
-> 卸载：加 `-Uninstall` 再跑一次。
+> `启动.bat` 会先寻找 `python`，找不到时自动尝试 `py -3`，并检查版本为 Python 3.8+。
+> 新电脑只需提前安装 Python（安装时勾选 “Add python.exe to PATH”），其余依赖为零，也无需生成桌面快捷方式或运行 PowerShell 安装脚本。
 
-### B. 双击启动（不用敲命令）
-
-直接双击 **`启动.bat`**，会进入中文菜单（首次启动会自动从 `config.example.json` 复制出 `config.json`）。
-第一次先选 `9) 打开配置文件` 填好 `account`，再选 `2) 登录`；也可以选 `2) 登录` 后按提示直接输入账号密码。
-
-### C. 命令行
+### B. 命令行
 
 ```powershell
 cd chaoxing-kit
@@ -155,20 +148,9 @@ python run.py bg-stop
 > 通过 `启动.bat` / `python menu.py` 启动时会自动生成该文件。
 > 账号可以写在 `config.json` 的 `account` 里，也可以在 `login` 时交互输入。
 > 所有相对路径（`state.json` / `cookies.json` / `logs/` / `answers.json` / `daemon.pid`）
-> 都按**配置文件所在目录**解析，所以从任意目录、计划任务、快捷方式启动，读写的都是同一份状态。
+> 都按**配置文件所在目录**解析，所以无论从哪个目录或后台进程启动，读写的都是同一份状态。
 
-### D. Windows 彻底后台无人值守
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\install-task.ps1 -Interval 60   # 登录系统就自动开刷
-powershell -ExecutionPolicy Bypass -File .\install-task.ps1 -Uninstall
-```
-
-> 如提示权限不足，请以管理员身份打开 PowerShell 再运行。Windows 自带的 PowerShell 5.1 和 PowerShell 7（`pwsh`）都可以运行这些脚本。
-> `.ps1` 必须保存为 **UTF-8 带 BOM**：PowerShell 5.1 会用 ANSI 解析无 BOM 的 UTF-8，脚本里的中文会变乱码甚至报语法错误。
-> 用编辑器改过编码后，运行一次 `python make-launchers.py` 可重新补齐 BOM，并重新生成 `.bat` / `.vbs` 启动器（`.vbs` 必须保持 UTF-16LE 带 BOM）。
-
-### E. Linux / macOS 后台
+### C. Linux / macOS 后台
 
 ```bash
 mkdir -p logs

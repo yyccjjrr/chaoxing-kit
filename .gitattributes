@@ -6,12 +6,8 @@
 *.json text eol=lf
 *.txt  text eol=lf
 
-# Windows 脚本：.bat / .ps1 使用 CRLF；.ps1 需保留 UTF-8 BOM，.vbs 需保留 UTF-16LE BOM
+# Windows 启动脚本使用 CRLF
 *.bat text eol=crlf
-*.cmd text eol=crlf
-*.ps1 text eol=crlf
-*.vbs binary
 
-# 二进制资源
-*.ico binary
+# 图片资源
 *.png binary

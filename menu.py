@@ -66,7 +66,7 @@ def config_summary() -> str:
         "  账号密码 : %s" % ("已填写" if has_pwd else "未填写"),
         "  cookie   : %s" % ("已有" if has_cookie else "无（首次用账号密码登录即可）"),
         "  刷课范围 : %s" % ("/".join(on) if on else "⚠ 全部关闭（去「8) 打开配置文件」里打开）"),
-        "  倍速     : %s    视频模式: %s" % (st.get("speed", 2.0), st.get("video_mode", "auto")),
+        "  倍速     : %s    视频模式: %s" % (st.get("speed", 1.0), st.get("video_mode", "auto")),
         "  题库     : %s" % ((c.get("answer_source") or {}).get("type", "none")),
     ]
     return "\n".join(lines)

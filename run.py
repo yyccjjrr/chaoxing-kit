@@ -78,7 +78,7 @@ def load_cfg(path: str) -> dict:
 def resolve_paths(cfg: dict, cfg_path: str) -> dict:
     """把配置里的相对路径统一按「配置文件所在目录」解析。
 
-    这样从任意目录启动（计划任务、服务、快捷方式）读写都是同一份状态与日志。
+    这样从任意目录启动（命令行、后台进程等）读写都是同一份状态与日志。
     """
     base = os.path.dirname(os.path.abspath(cfg_path)) if cfg_path else HERE
     for key in ("state_file", "cookie_file", "pid_file", "daemon_log"):
@@ -393,7 +393,7 @@ def cmd_bg_start(args, cfg, log):
     pidfile = cfg.get("pid_file") or "daemon.pid"
     old = _read_pid(pidfile)
     if old and _pid_alive(old):
-        log("后台已在运行，PID=%d（先跑 bg-stop，或双击桌面「学习通停止后台」）" % old, "WARN")
+        log("后台已在运行，PID=%d（先在菜单选 10) 停止后台，或运行 python run.py bg-stop）" % old, "WARN")
         return 1
 
     interval = int(args.interval or cfg["daemon"].get("interval_minutes", 30))
