@@ -1,0 +1,76 @@
+{
+  "_说明": "复制为 config.json 后填写。命令行参数优先级高于本文件。",
+
+  "account": {
+    "username": "",
+    "password": "",
+    "cookies": ""
+  },
+
+  "study": {
+    "speed": 1.0,
+    "video_mode": "auto",
+    "fast_probe": false,
+    "report_interval": [30, 60],
+    "max_step": 75,
+    "tail_attempts": 6,
+    "tail_interval": 5.0,
+    "verify_card": true,
+    "isdrag": 3,
+    "max_forbidden": 2,
+
+    "do_video": true,
+    "do_document": true,
+    "do_read": true,
+    "do_work": true,
+    "do_sign": false,
+    "do_monitor": true,
+    "touch_chapter": true,
+
+    "work_submit_threshold": 60.0,
+
+    "course_include": [],
+    "course_exclude": [],
+
+    "chapter_skip_locked": true,
+    "dry_run": false,
+    "rate_limit": 0.5,
+    "video_log_rate_limit": 1.2,
+    "max_jobs_per_run": 0
+  },
+
+  "answer_source": {
+    "type": "local-json",
+    "path": "answers.json",
+
+    "_http示例": {
+      "type": "http",
+      "url": "http://127.0.0.1:8000/api/search",
+      "method": "POST",
+      "token": "",
+      "body_template": "{\"question\": \"{q}\", \"options\": \"{o}\", \"type\": \"{t}\"}",
+      "answer_field": "data"
+    }
+  },
+
+  "network": {
+    "timeout": 20,
+    "retries": 3,
+    "verify": true,
+    "proxy": ""
+  },
+
+  "log": {
+    "level": "INFO",
+    "dir": "logs"
+  },
+
+  "daemon": {
+    "interval_minutes": 30,
+    "max_rounds": 0,
+    "idle_rounds_to_exit": 0
+  },
+
+  "state_file": "state.json",
+  "cookie_file": "cookies.json"
+}
