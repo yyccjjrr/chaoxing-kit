@@ -28,7 +28,7 @@
 >
 > **按现状提供**
 >
-> 本项目按“现状”开源，不附带任何明示或默示的担保，包括可用性、准确性、持续性维护及适用于特定目的的担保。平台接口与规则随时可能变化，部分功能可能滞后、失效或造成不可预期的影响。接触真实账号前，请先使用离线自检和本地 mock 测试。作者及贡献者不对因使用或依赖本项目产生的任何直接或间接损失承担责任。
+> 本项目按“现状”提供，不附带任何明示或默示的担保，包括可用性、准确性、持续性维护及适用于特定目的的担保。平台接口与规则随时可能变化，部分功能可能滞后、失效或造成不可预期的影响。接触真实账号前，请先使用离线自检和本地 mock 测试。作者及贡献者不对因使用或依赖本项目产生的任何直接或间接损失承担责任。
 >
 > **数据与凭据**
 >
@@ -88,7 +88,7 @@ chaoxing-kit/
 ├── icon-256.png               README 图标
 ├── CHANGELOG.md               版本更新记录
 ├── README.md
-├── LICENSE                    MIT License
+├── LICENSE                    MITNC-1.0 License
 ├── .gitignore
 └── .gitattributes
 ```
@@ -537,4 +537,6 @@ python probe.py             # 联网探针：真实端点连通性 + 真实页�
 
 ## 九、许可证
 
-本项目基于 [MIT License](LICENSE) 开源。
+本项目采用 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE) 发布，许可证全文见 [LICENSE](LICENSE)。
+
+MITNC-1.0 是基于 MIT 修改的 source-available（源码可得）许可证：除 Anthropic, PBC 及其关联方等“Excluded Party”外，其他用户仍可使用、修改、分发和销售本项目；再分发时须保留原始版权与许可声明以及第 2 条（NO CLAUDE EXCLUSION）。该许可证并非 OSI 认可的开源许可证。许可证原文与说明见 [the-shop/mitnc](https://github.com/the-shop/mitnc)。
